@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>IAD Assessment + Nursing Care</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Arial;
+        margin: 0;
+        background: linear-gradient(135deg, #e3f2fd, #e8f5e9);
+    }
+
+    h2 {
+        text-align: center;
+        padding: 18px;
+        margin: 0;
+        color: white;
+        background: linear-gradient(90deg, #26a69a, #42a5f5);
+        border-radius: 0 0 15px 15px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .box {
+        background: white;
+        padding: 18px;
+        border-radius: 14px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: 0.2s;
+    }
+
+    .box:hover {
+        transform: translateY(-2px);
+    }
+
+    h3 {
+        color: #2c3e50;
+        margin-top: 0;
+    }
+
+    select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        margin-top: 5px;
+        font-size: 14px;
+    }
+
+    select:focus {
+        outline: none;
+        border-color: #42a5f5;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(90deg, #26a69a, #2ecc71);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    button:hover {
+        opacity: 0.9;
+    }
+
+    .result {
+        font-size: 17px;
+        background: #f9f9f9;
+        border-left: 6px solid #26a69a;
+        line-height: 1.6;
+    }
+</style>
+
+</head>
+
+<body>
+
+<h2>🩺 IAD Assessment + Nursing Care</h2>
+
+<div class="container">
+
+<!-- IAD -->
+<div class="box">
+    <b>มี IAD หรือไม่?</b><br><br>
+    <select id="iad">
+        <option value="">-- เลือก --</option>
+        <option value="no">ไม่มี</option>
+        <option value="yes">มี</option>
+    </select>
+</div>
+
+<!-- PAT -->
+<div class="box" id="patBox">
+    <h3>PAT Score</h3>
+
+    ความรุนแรงชนิดและความเข้มข้นของสิ่งระคายเคือง<br>
+    <select id="stool">
+        <option value="1"> ถ่ายอุจจาระเป็นก้อน</option>
+        <option value="2"> ถ่ายอุจจาระอ่อน</option>
+        <option value="3"> ถ่ายอุจจาระเหลว</option>
+    </select><br><br>
+
+    ระยะเวลาและจำนวนที่ผิวหนังสัมผัสกับสิ่งขับถ่าย<br>
+    <select id="freq"> 
+        <option value="1"> มีการเปลี่ยนผ้า/แผ่นรองซับอย่างน้อยทุก 8 ชั่วโมง </option>
+        <option value="2"> มีการเปลี่่ยนผ้า/แผ่นรองซับอย่างน้อยทุก 4 ชั่วโมง </option>
+        <option value="3"> มีการเปลี่ยนผ้า/แผ่นรองซับอย่างน้อยทุก 2 ชั่วโมง </option>
+    </select><br><br>
+
+    สภาพผิว<br>
+    <select id="skin">
+        <option value="1">ผิวหนังปกติ</option>
+        <option value="2">ผิวหนังแดง</option>
+        <option value="3">ผิวหนังเปิด/ถลอกเป็นแผล</option>
+    </select><br><br>
+
+    ปัจจัยเสริมภาวะอัลบูมินในเลือดต่ำ ได้รับยาปฏิชีวนะ ได้รับอาหารทางสายยางหรืออื่น ๆ<br>
+    <select id="factor">
+        <option value="1">
+        1 = มี 0-1 ปัจจัย
+        </option>
+        <option value="2">
+        2 = มี 2 ปัจจัย 
+        </option>
+        <option value="3">
+        3 = มี ≥3 ปัจจัย
+        </option>
+    </select>
+</div>
+
+<!-- Moisture -->
+<div class="box" id="moistureBox">
+    <h3>Moisture</h3>
+    <select id="moisture">
+        <option value="1"> 1=เปียกชื้นตลอดเวลา </option>
+        <option value="2"> 2=เปียกชื้นตลอดมาก เปลี่ยนผ้าอย่างน้อย 1 ครั้ง/เวร</option>
+        <option value="3"> 3=เปียกชื้นเป็นบางครั้ง เปลี่ยนผ้ามากกว่าปกติประมาณ 1 ครั้งต่อวัน</option>
+        <option value="4"> 4=เปียกชื้นน้อยมาก เปลี่ยนผ้าตามเวลา</option>
+    </select>
+</div>
+
+<!-- IAD Level -->
+<div class="box" id="iadLevelBox" style="display:none;">
+    <h3>ระดับ IAD</h3>
+    <select id="iadLevel">
+        <option value="1">Category 1</option>
+        <option value="2">Category 2</option>
+    </select>
+</div>
+
+<button onclick="calculate()">ประเมินผล</button>
+
+<div class="box result" id="result"></div>
+
+</div>
+
+<script>
+// (JS เดิมของคุณ ไม่เปลี่ยน)
+function calculate(){
+    let iad = document.getElementById("iad").value;
+
+    if(iad === "yes"){
+        let level = document.getElementById("iadLevel").value;
+
+        if(level == "1"){
+            result.innerHTML =
+            "<b>🟢 IAD Category 1 การพยาบาล </b><br><br>" +
+            "• ทำความสะอาดทันที (ไม่เกิน 30 นาที) ด้วย No-rinse cleanser ซับให้แห้ง <br>" +
+            "• ทา cavilon cream/ พ่น barrier film spray เป่าแห้งทุกครั้ง  <br>" +
+            "• นอนตะแคงกึ่งคว่ำ 30 นาที (วันละ 2 ครั้ง) <br>" +
+            "• ในผู้ป่วยชาย ตัดแผ่นรองซับห่อ scrotum หลวม ๆ <br>" +
+            "• พลิกตะแคงตัวเวรละ 3 ครั้ง";
+        }else{
+            result.innerHTML =
+            "<b>🔴 IAD Category 2 การพยาบาล</b><br><br>" +
+            "• ทำความสะอาดทันที(ไม่เกิน 30 นาที) ด้วย No-rinse cleanser ซับให้แห้ง <br>" +
+            "• ใช้ผ้าอ้อมซึมซับสูง พิจาระณา Rectal tube <br>" +
+            "• Dusting technique เป่าแห้งทุกครั้งหลังถ่าย <br>" +
+            "• Mebo ผสม Zinc powder เป่าแห้ง ทุกครั้งหลังถ่าย <br>" +
+                        "• นอนตะแคงกึ่งคว่ำ 30 นาที (วันละ 2 ครั้ง) <br>" +
+                        "• ในผู้ป่วยชาย ตัดแผ่นรองซับห่อ scrotum หลวม ๆ  <br>" +
+            "• พลิกตะแคงตัวเวรละ 3 ครั้ง";
+        }
+        return;
+    }
+
+    let pat = parseInt(stool.value) + parseInt(freq.value) + parseInt(skin.value) + parseInt(factor.value);
+    let moisture = parseInt(document.getElementById("moisture").value);
+
+    let risk = "";
+    let care = "";
+
+    if(pat <= 6 && moisture >= 3){
+        risk = "🟡 ความเสี่ยงต่ำ";
+        care =
+        "• ทำความสะอาดทันที ไม่เกิน 30 นาที ด้วย No rinse cleansing spray ซับให้แห้ง <br>" +
+        "• ทา cavilon cream เป่าให้แห้งหลังถ่าย ถ้าไม่ถ่ายทาอย่างน้อยวันละ 1 ครั้ง<br>" +
+        "• พลิกตัวอย่างน้อยเวรละ 3 ครั้ง.";
+    
+    }
+
+    else{
+        risk = "🔴 ความเสี่ยงสูง";
+        care =
+        "• ทำความสะอาดทันที ไม่เกิน 30 นาที ด้วย No rinse cleansing spray ซับให้แห้ง(strict)<br>" +
+        "• ใช้ zinc oxide + barrier film<br>" +
+        "• ทา cavilon cream เป่าให้แห้งหลังถ่าย ถ้าไม่ถ่ายทาอย่างน้อยวันละ 1 ครั้ง<br>" +
+        "• พลิกตัวอย่างน้อยเวรละ 3 ครั้ง<br>" +
+        "• ประเมินทุกเวร";
+    }
+
+    result.innerHTML =
+        "<b>PAT Score = " + pat + "</b><br>" +
+        "Moisture = " + moisture + "<br><br>" +
+        "<b>" + risk + "</b><br><br>" +
+        "<b>แนวทางการพยาบาล</b><br>" + care;
+}
+
+document.getElementById("iad").addEventListener("change", function(){
+    if(this.value === "yes"){
+        iadLevelBox.style.display = "block";
+        patBox.style.display = "none";
+        moistureBox.style.display = "none";
+    }else{
+        iadLevelBox.style.display = "none";
+        patBox.style.display = "block";
+        moistureBox.style.display = "block";
+    }
+});
+</script>
+
+</body>
+</html>
